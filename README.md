@@ -49,3 +49,7 @@ Miguel Cortês, Lisbon.
 The idea came from studying stochastic harvesting models in a stochastic calculus course. This repository is the cleaned-up version of that work, where the same stochastic calculus course and one on numerical methods came out quite handy.
 
 I'd be glad to hear questions or comments.
+
+## Disclaimer
+
+This repository is academic work and does not constitute investment advice. The views expressed are the author's own and not those of his employer. No proprietary or client data is used.
