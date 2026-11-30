@@ -16,7 +16,7 @@ The notebooks compare three kinds of fee policy: a fixed fee, the optimal fee th
 | `feemodel/`                   | the model as a small Python package: parameters, growth and fee drag, the long-run distribution, the HJB solver, Monte Carlo simulation, collapse times                                                                                                                                                                                    |                                                                                                              |
 | `notebooks/calibration.ipynb` | the calibration: fees mostly between 0.5% and 3% a year, and a very small fund's growth on both sides of δ                                                                                                                                                                                                                                |                                                                                                              |
 | `notebooks/logistic.ipynb`    | logistic growth, f(x) = r(1 - x/K): simulated paths, the long-run distribution and the largest fee that keeps it, the best fixed fee, the value of a fixed fee under discounting, the optimal fee from the HJB equation (grid convergence, two solvers), a Monte Carlo comparison of fee rules                                             | `stationary_logistic.png`, `optimal_fee_logistic.png`, `criteria_logistic.png`, `paths_logistic.png` |
-| `notebooks/allee.ipynb`       | weak Allee effect, f(x) = r(1 - x/K)(x - A)/(K - A): how the Allee effect changes the long-run distribution and the fees, the optimal fee for very small funds (waiver or milking), the two costs of a fixed fee (rigidity and wrong criterion), running a fund down, expected time to collapse, the fishery of Brites and Braumann (2022) | `stationary_allee.png`, `optimal_fee_allee.png`, `criteria_allee.png`, `collapse_time.png`           |
+| `notebooks/allee.ipynb`       | weak Allee effect, f(x) = r(1 - x/K)(x - A)/(K - A): how the Allee effect changes the long-run distribution and the fees, the optimal fee for very small funds (waiver or milking), the two costs of a fixed fee (rigidity and wrong criterion), running a fund down, expected time to collapse | `stationary_allee.png`, `optimal_fee_allee.png`, `criteria_allee.png`, `collapse_time.png`           |
 
 Run the notebooks in this order. Each one prints its results under the cells that compute them and saves the figures used in the paper as PNG files.
 
@@ -32,9 +32,9 @@ The calibration is illustrative, not estimated. It is chosen so that the fees th
 
 ## Methods
 
-- Euler–Maruyama simulation with daily steps; common random numbers when comparing fee rules
+- Euler–Maruyama simulation with daily steps, with the same random shocks for every fee rule
 - Stationary densities and expected passage times from scale and speed densities (Braumann, 2019)
-- Upwind finite differences for the HJB equation, solved by policy iteration with the Thomas algorithm
+- Finite differences for the HJB equation (one-sided for the drift term), solved by a fixed-point iteration on the fee, with the Thomas algorithm for each linear system
 - Trapezoidal rule, with a change of variables where the stationary density is singular at zero
 
 ## References

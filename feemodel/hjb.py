@@ -13,7 +13,7 @@ def fd_coefficients(x, phi, A=None):
     dx = x[1] - x[0]
     a = (f(x, A) - h(phi)) * x
     half_b = 0.5 * sigma**2 * x**2
-    # upwind: forward difference where the drift is positive, backward where it is negative,
+    # one-sided differences: forward where the drift is positive, backward where it is negative,
     # so every off-diagonal coefficient is positive (central differences can make them negative)
     a_up = np.maximum(a, 0) / dx
     a_down = np.maximum(-a, 0) / dx
@@ -102,7 +102,7 @@ def best_fee_from(J, x):
 
 
 def solve_hjb(A=None, n=2000, solver=solve_thomas, tol=1e-10):
-    """policy iteration: guess a fee, solve for J, update the fee from J', repeat"""
+    """fixed-point iteration on the fee: guess a fee, solve for J, update the fee from J', repeat"""
     x = np.linspace(0, 2 * K, n + 1)
     phi = np.full(n + 1, 0.01)            # start from a flat 1% fee
     for iteration in range(1, 201):
